@@ -339,6 +339,11 @@ export default function Portfolio() {
     return fallback;
   };
 
+  const withLiveNpm = (text: string) =>
+    npmDownloads !== null
+      ? text.replace(/20K\+\s*NPM downloads per year/gi, `${npmDownloads.toLocaleString()} all-time NPM downloads`)
+      : text;
+
   return (
     <div className={styles.pageShell}>
       <Nav active={activeSection} />
@@ -364,7 +369,7 @@ export default function Portfolio() {
                 ))}
               </h1>
               <p className={styles.heroTitle}>{d.title}</p>
-              <p className={styles.heroSummary}>{d.summary}</p>
+              <p className={styles.heroSummary}>{withLiveNpm(d.summary)}</p>
               <div className={styles.heroActions}>
                 <a href="#projects" className={styles.btnPrimary}>
                   View projects
@@ -658,7 +663,7 @@ export default function Portfolio() {
                   <span className={styles.achieveNum}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span>{a}</span>
+                  <span>{withLiveNpm(a)}</span>
                 </div>
               ))}
             </div>
