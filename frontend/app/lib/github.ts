@@ -1,8 +1,5 @@
 import type { GitHubAPIResponse, GitHubEntityKind, GitHubOrgProfile, GitHubRepo, GitHubUserProfile } from "../types/github";
 
-const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour — matches the route's Cache-Control s-maxage
-const cache = new Map<string, { data: GitHubAPIResponse; expiresAt: number }>();
-
 interface RawRepo {
   name: string;
   description: string | null;
@@ -10,6 +7,7 @@ interface RawRepo {
   stargazers_count: number;
   language: string | null;
   fork: boolean;
+  created_at: string;
 }
 
 async function fetchGitHubStatsUncached(kind: GitHubEntityKind, login: string): Promise<GitHubAPIResponse> {
@@ -23,8 +21,8 @@ async function fetchGitHubStatsUncached(kind: GitHubEntityKind, login: string): 
 
   const base = kind === "org" ? "orgs" : "users";
   const [profileRes, reposRes] = await Promise.all([
-    fetch(`https://api.github.com/${base}/${login}`, { headers }),
-    fetch(`https://api.github.com/${base}/${login}/repos?per_page=100&sort=pushed&direction=desc`, { headers }),
+    fetch(`https://api.github.com/${base}/${login}`, { headers, cache: "no-store" }),
+    fetch(`https://api.github.com/${base}/${login}/repos?per_page=100&sort=pushed&direction=desc`, { headers, cache: "no-store" }),
   ]);
 
   if (!profileRes.ok) {
@@ -32,7 +30,7 @@ async function fetchGitHubStatsUncached(kind: GitHubEntityKind, login: string): 
   }
 
   const rawRepos: RawRepo[] = reposRes.ok ? await reposRes.json() : [];
-  const repos: GitHubRepo[] = rawRepos
+  const repos: (GitHubRepo & { createdAt?: string })[] = rawRepos
     .filter((r) => !r.fork)
     .map((r) => ({
       name: r.name,
@@ -41,6 +39,7 @@ async function fetchGitHubStatsUncached(kind: GitHubEntityKind, login: string): 
       stars: r.stargazers_count,
       language: r.language,
       fork: r.fork,
+      createdAt: r.created_at,
     }));
   const totalStars = repos.reduce((sum, r) => sum + r.stars, 0);
 
@@ -86,13 +85,5 @@ async function fetchGitHubStatsUncached(kind: GitHubEntityKind, login: string): 
  * that a fetch also pulls the full repo list (not just a couple of counts).
  */
 export async function fetchGitHubStats(kind: GitHubEntityKind, login: string): Promise<GitHubAPIResponse> {
-  const key = `${kind}:${login}`;
-  const cached = cache.get(key);
-  if (cached && cached.expiresAt > Date.now()) {
-    return cached.data;
-  }
-
-  const data = await fetchGitHubStatsUncached(kind, login);
-  cache.set(key, { data, expiresAt: Date.now() + CACHE_TTL_MS });
-  return data;
+  return fetchGitHubStatsUncached(kind, login);
 }
