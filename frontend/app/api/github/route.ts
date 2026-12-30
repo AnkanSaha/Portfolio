@@ -9,6 +9,8 @@ const ALLOWED: Record<string, GitHubEntityKind> = {
   nexoral: "org",
 };
 
+export const dynamic = "force-dynamic";
+
 export async function GET(request: NextRequest) {
   const login = request.nextUrl.searchParams.get("login") ?? "AnkanSaha";
   const kind = ALLOWED[login];
@@ -20,7 +22,9 @@ export async function GET(request: NextRequest) {
     const data = await fetchGitHubStats(kind, login);
     return NextResponse.json(data, {
       headers: {
-        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=600",
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        Pragma: "no-cache",
+        Expires: "0",
       },
     });
   } catch (err) {
