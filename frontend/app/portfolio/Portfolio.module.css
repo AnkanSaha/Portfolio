@@ -56,14 +56,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(1rem) saturate(170%);
+  -webkit-backdrop-filter: blur(1rem) saturate(170%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.78);
   box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.04), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.9);
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
 
 .navScrolled .nav {
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.65);
   box-shadow: 0 0.625rem 2.125rem rgba(0, 0, 0, 0.08), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.95);
 }
 
@@ -80,30 +82,51 @@
 }
 
 .navLinks {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: 62.4375rem;
+  background: rgba(255, 255, 255, 0.3);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.5);
+}
+
+.navGlassPill {
+  position: absolute;
+  top: 0.2rem;
+  left: 0;
+  height: calc(100% - 0.4rem);
+  border-radius: 62.4375rem;
+  background: rgba(255, 255, 255, 0.72);
+  border: 0.0625rem solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06), inset 0 0.0625rem 0 rgba(255, 255, 255, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .navLink {
+  position: relative;
+  z-index: 1;
   font-size: 0.84rem;
   font-weight: 500;
   color: #515154;
   text-transform: capitalize;
   padding: 0.375rem 0.875rem;
   border-radius: 62.4375rem;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .navLink:hover {
   color: #1d1d1f;
-  background: rgba(0, 0, 0, 0.04);
 }
 
 .navLinkOn {
-  color: #1d1d1f;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0.0625rem 0.25rem rgba(0, 0, 0, 0.08);
+  color: #09090b;
+  font-weight: 600;
 }
 
 .navActions {

@@ -94,6 +94,12 @@ function Nav({ active }: { active: string }) {
   const links = ["about", "projects", "work", "stack", "contact"];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number; opacity: number }>({
+    left: 0,
+    width: 0,
+    opacity: 0,
+  });
+  const linksRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
@@ -104,6 +110,19 @@ function Nav({ active }: { active: string }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const container = linksRef.current;
+    if (!container) return;
+    const activeEl = container.querySelector<HTMLAnchorElement>(`a[data-section="${active}"]`);
+    if (activeEl) {
+      setPillStyle({
+        left: activeEl.offsetLeft,
+        width: activeEl.offsetWidth,
+        opacity: 1,
+      });
+    }
+  }, [active]);
+
   return (
     <header className={`${styles.navWrap} ${scrolled ? styles.navScrolled : ""}`}>
       <nav className={styles.nav} aria-label="Primary">
@@ -111,11 +130,21 @@ function Nav({ active }: { active: string }) {
           Ankan<span className={styles.navLogoDot}>.</span>
         </a>
 
-        <div className={styles.navLinks}>
+        <div className={styles.navLinks} ref={linksRef}>
+          <span
+            className={styles.navGlassPill}
+            aria-hidden="true"
+            style={{
+              transform: `translateX(${pillStyle.left}px)`,
+              width: `${pillStyle.width}px`,
+              opacity: pillStyle.opacity,
+            }}
+          />
           {links.map((l) => (
             <a
               key={l}
               href={`#${l}`}
+              data-section={l}
               className={`${styles.navLink} ${active === l ? styles.navLinkOn : ""}`}
             >
               {l}
