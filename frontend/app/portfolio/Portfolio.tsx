@@ -462,11 +462,17 @@ export default function Portfolio() {
                         </span>
                       </div>
                     </div>
-                    <p className={styles.projectDesc}>{p.description}</p>
+                    <p className={styles.projectDesc}>
+                      {npmDownloads !== null
+                        ? p.description.replace(/20K\+\s*NPM downloads per year/gi, `${npmDownloads.toLocaleString()} all-time NPM downloads`)
+                        : p.description}
+                    </p>
                     <div className={styles.projectBullets}>
                       {p.bullets.map((b, j) => (
                         <p key={j} className={styles.pBullet}>
-                          {b}
+                          {npmDownloads !== null
+                            ? b.replace(/20K\+\s*NPM downloads per year/gi, `${npmDownloads.toLocaleString()} all-time NPM downloads`)
+                            : b}
                         </p>
                       ))}
                     </div>
