@@ -10,17 +10,28 @@ interface EdgeStatItem {
   comment: string;
 }
 
+interface RepoItem {
+  name: string;
+  html_url?: string;
+  stargazers_count?: number;
+}
+
 interface PortfolioApiResponse {
   github?: {
     AnkanSaha?: {
       profile?: { followers?: number };
       totalStars?: number;
+      repos?: RepoItem[];
     } | null;
     nexoral?: {
       totalStars?: number;
+      repos?: RepoItem[];
     } | null;
   };
   edgeStats?: unknown;
+  npmDownloads?: {
+    axiodb?: number | null;
+  };
   fetchedAt?: number;
 }
 
@@ -231,6 +242,8 @@ export default function Portfolio() {
   const [edgeStats, setEdgeStats] = useState<EdgeStatItem[]>(EDGE_FALLBACK);
   const [followers, setFollowers] = useState<number>(d.github.followers);
   const [totalStars, setTotalStars] = useState<number>(d.github.stars);
+  const [npmDownloads, setNpmDownloads] = useState<number>(20000);
+  const [repoStars, setRepoStars] = useState<Record<string, number>>({});
 
   useEffect(() => {
     const ids = ["about", "projects", "work", "stack", "contact"];
@@ -268,6 +281,22 @@ export default function Portfolio() {
         if (userStars + orgStars > 0) {
           setTotalStars(userStars + orgStars);
         }
+        if (typeof data.npmDownloads?.axiodb === "number" && data.npmDownloads.axiodb > 0) {
+          setNpmDownloads(data.npmDownloads.axiodb);
+        }
+        const starsMap: Record<string, number> = {};
+        const allRepos = [
+          ...(data.github?.AnkanSaha?.repos ?? []),
+          ...(data.github?.nexoral?.repos ?? []),
+        ];
+        for (const repo of allRepos) {
+          if (repo.name && typeof repo.stargazers_count === "number") {
+            starsMap[repo.name.toLowerCase()] = repo.stargazers_count;
+          }
+        }
+        if (Object.keys(starsMap).length > 0) {
+          setRepoStars(starsMap);
+        }
       })
       .catch(() => {
         // Keep fallback values gracefully
@@ -280,15 +309,16 @@ export default function Portfolio() {
   const featured = d.projects.filter((p) => p.featured);
   const others = d.projects.filter((p) => !p.featured);
 
+  const getLiveStars = (name: string, githubUrl: string, fallback?: number) => {
+    const slug = githubUrl.split("/").pop()?.toLowerCase();
+    if (slug && repoStars[slug] !== undefined) return repoStars[slug];
+    const byName = repoStars[name.toLowerCase()];
+    if (byName !== undefined) return byName;
+    return fallback;
+  };
+
   return (
     <div className={styles.pageShell}>
-      {/* Ambient Apple-style background orbs */}
-      <div className={styles.ambientBg} aria-hidden="true">
-        <div className={`${styles.orb} ${styles.orbOne}`} />
-        <div className={`${styles.orb} ${styles.orbTwo}`} />
-        <div className={`${styles.orb} ${styles.orbThree}`} />
-      </div>
-
       <Nav active={activeSection} />
 
       {/* ═══ HERO ═══ */}
@@ -344,13 +374,13 @@ export default function Portfolio() {
                 </div>
                 <div className={styles.hStat}>
                   <span className={styles.hStatNum}>
-                    <CountUp target={20} suffix="K+" />
+                    <CountUp target={npmDownloads} />
                   </span>
-                  <span className={styles.hStatLabel}>NPM Downloads/yr</span>
+                  <span className={styles.hStatLabel}>AxioDB NPM Downloads (All-Time)</span>
                 </div>
                 <div className={styles.hStat}>
                   <span className={styles.hStatNum}>
-                    <CountUp target={6} />
+                    <CountUp target={featured.length} />
                   </span>
                   <span className={styles.hStatLabel}>Open Source Projects</span>
                 </div>
@@ -400,8 +430,10 @@ export default function Portfolio() {
                         <p className={styles.projectTagline}>{p.tagline}</p>
                       </div>
                       <div className={styles.projectMeta}>
-                        {p.stars !== undefined && (
-                          <span className={styles.projectStars}>★ {p.stars}</span>
+                        {getLiveStars(p.name, p.github, p.stars) !== undefined && (
+                          <span className={styles.projectStars}>
+                            ★ {getLiveStars(p.name, p.github, p.stars)}
+                          </span>
                         )}
                         <span className={styles.projectPeriod}>{p.period}</span>
                       </div>
@@ -498,8 +530,10 @@ export default function Portfolio() {
                       >
                         <div className={styles.otherHead}>
                           <span className={styles.otherName}>{p.name}</span>
-                          {p.stars !== undefined && (
-                            <span className={styles.otherStars}>★ {p.stars}</span>
+                          {getLiveStars(p.name, p.github, p.stars) !== undefined && (
+                            <span className={styles.otherStars}>
+                              ★ {getLiveStars(p.name, p.github, p.stars)}
+                            </span>
                           )}
                         </div>
                         <p className={styles.otherDesc}>{p.tagline}</p>

@@ -7,68 +7,13 @@
 .pageShell {
   position: relative;
   min-height: 100vh;
-  background: #f5f5f7;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(0, 113, 227, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 88% 28%, rgba(194, 65, 12, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 35% 85%, rgba(94, 92, 230, 0.06) 0%, transparent 45%),
+    #f5f5f7;
   color: #1d1d1f;
   overflow-x: hidden;
-}
-
-/* ── AMBIENT APPLE-STYLE BACKGROUND ORBS ── */
-.ambientBg {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
-}
-
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.55;
-  will-change: transform;
-}
-
-.orbOne {
-  width: 520px;
-  height: 520px;
-  top: -140px;
-  left: -120px;
-  background: radial-gradient(circle, rgba(0, 113, 227, 0.22) 0%, rgba(125, 211, 252, 0.08) 60%, transparent 75%);
-  animation: floatOrb1 18s ease-in-out infinite alternate;
-}
-
-.orbTwo {
-  width: 580px;
-  height: 580px;
-  top: 22%;
-  right: -180px;
-  background: radial-gradient(circle, rgba(194, 65, 12, 0.14) 0%, rgba(251, 146, 60, 0.08) 55%, transparent 75%);
-  animation: floatOrb2 22s ease-in-out infinite alternate;
-}
-
-.orbThree {
-  width: 480px;
-  height: 480px;
-  bottom: -120px;
-  left: 28%;
-  background: radial-gradient(circle, rgba(94, 92, 230, 0.14) 0%, rgba(191, 219, 254, 0.08) 60%, transparent 75%);
-  animation: floatOrb3 20s ease-in-out infinite alternate;
-}
-
-@keyframes floatOrb1 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(60px, 45px, 0) scale(1.08); }
-}
-
-@keyframes floatOrb2 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(-55px, 50px, 0) scale(1.06); }
-}
-
-@keyframes floatOrb3 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(40px, -45px, 0) scale(1.07); }
 }
 
 /* ── SCROLL REVEAL ── */
@@ -112,8 +57,8 @@
 }
 
 .nav {
-  max-width: 1120px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
   height: 54px;
   padding: 0 18px;
   border-radius: 999px;
@@ -284,8 +229,8 @@
 }
 
 .heroInner {
-  max-width: 1120px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
 }
 
 .heroGrid {
@@ -506,8 +451,8 @@
 }
 
 .container {
-  max-width: 1120px;
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
 }
 
 .sectionHead {

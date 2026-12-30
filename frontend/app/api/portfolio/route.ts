@@ -25,11 +25,23 @@ async function fetchEdgeStats() {
   return res.json();
 }
 
+async function fetchNpmAllTimeDownloads(pkg: string): Promise<number | null> {
+  const today = new Date().toISOString().slice(0, 10);
+  const res = await fetch(
+    `https://api.npmjs.org/downloads/point/2020-01-01:${today}/${encodeURIComponent(pkg)}`,
+    { cache: "no-store" }
+  );
+  if (!res.ok) return null;
+  const data = (await res.json()) as { downloads?: number };
+  return typeof data.downloads === "number" ? data.downloads : null;
+}
+
 export async function GET() {
-  const [userRes, orgRes, edgeRes] = await Promise.allSettled([
+  const [userRes, orgRes, edgeRes, npmRes] = await Promise.allSettled([
     fetchGitHubStats("user", "AnkanSaha"),
     fetchGitHubStats("org", "nexoral"),
     fetchEdgeStats(),
+    fetchNpmAllTimeDownloads("axiodb"),
   ]);
 
   return NextResponse.json(
@@ -39,6 +51,9 @@ export async function GET() {
         nexoral: orgRes.status === "fulfilled" ? orgRes.value : null,
       },
       edgeStats: edgeRes.status === "fulfilled" ? edgeRes.value : null,
+      npmDownloads: {
+        axiodb: npmRes.status === "fulfilled" ? npmRes.value : null,
+      },
       fetchedAt: Date.now(),
     },
     { headers: NO_CACHE_HEADERS }
