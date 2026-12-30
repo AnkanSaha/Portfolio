@@ -2,12 +2,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { GitHubAPIResponse } from "../../types/github";
 
-// Bump when GitHubAPIResponse's shape changes, so stale entries from an
-// older shape (e.g. missing a newly-added field) are never trusted as a
-// cache hit instead of naturally falling through to a fresh fetch.
-const CACHE_VERSION = 2;
-const CACHE_PREFIX = `github_cache_v${CACHE_VERSION}_`;
-const CACHE_TTL = 12 * 60 * 60 * 1000; // 12 hours
 
 interface GitHubEntryState {
   data: GitHubAPIResponse | null;
@@ -26,32 +20,11 @@ const emptyEntry: GitHubEntryState = { data: null, status: "idle", error: null }
 export const fetchGitHubData = createAsyncThunk<GitHubAPIResponse, string>(
   "github/fetchData",
   async (login) => {
-    if (typeof window !== "undefined") {
-      try {
-        const raw = localStorage.getItem(CACHE_PREFIX + login);
-        if (raw) {
-          const cached: GitHubAPIResponse = JSON.parse(raw);
-          if (Date.now() - cached.fetchedAt < CACHE_TTL) {
-            return cached;
-          }
-        }
-      } catch {
-        // ignore
-      }
-    }
-
-    const res = await fetch(`/api/github?login=${encodeURIComponent(login)}`);
+    const res = await fetch(`/api/github?login=${encodeURIComponent(login)}`, {
+      cache: "no-store",
+    });
     if (!res.ok) throw new Error(`API error: ${res.status}`);
     const data: GitHubAPIResponse = await res.json();
-
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem(CACHE_PREFIX + login, JSON.stringify(data));
-      } catch {
-        // ignore
-      }
-    }
-
     return data;
   }
 );
