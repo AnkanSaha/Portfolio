@@ -157,7 +157,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Software Engineer",
-      company: "Pitangent Technologies (Pitangent Group)",
+      company: "Pitangent Analytics (Pitangent Group)",
       companyUrl: "https://pitangent.com",
       period: "Sep 2024 – Jul 2025",
       location: "Kolkata, India",
