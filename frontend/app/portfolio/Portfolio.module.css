@@ -46,15 +46,6 @@
   padding: 0.625rem 1.25rem 0;
 }
 
-.scrollProgress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 0.15625rem;
-  background: linear-gradient(90deg, #0071e3, #5e5ce6, #c2410c);
-  z-index: 120;
-  transition: width 0.08s linear;
-}
 
 .nav {
   width: 100%;
@@ -66,8 +57,6 @@
   align-items: center;
   justify-content: space-between;
   background: rgba(255, 255, 255, 0.62);
-  backdrop-filter: blur(1.5rem) saturate(180%);
-  -webkit-backdrop-filter: blur(1.5rem) saturate(180%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.78);
   box-shadow: 0 0.25rem 1.5rem rgba(0, 0, 0, 0.04), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.9);
   transition: background 0.3s ease, box-shadow 0.3s ease;
@@ -189,8 +178,6 @@
   padding: 0.875rem;
   border-radius: 1.375rem;
   background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(1.75rem) saturate(180%);
-  -webkit-backdrop-filter: blur(1.75rem) saturate(180%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 1.125rem 2.5rem rgba(0, 0, 0, 0.12);
   display: flex;
@@ -247,8 +234,6 @@
   padding: 0.375rem 0.875rem;
   border-radius: 62.4375rem;
   background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(1rem);
-  -webkit-backdrop-filter: blur(1rem);
   border: 0.0625rem solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 0.125rem 0.75rem rgba(0, 0, 0, 0.04);
   font-size: 0.8rem;
@@ -350,8 +335,6 @@
   font-weight: 500;
   color: #1d1d1f;
   background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(1rem);
-  -webkit-backdrop-filter: blur(1rem);
   border: 0.0625rem solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 0.25rem 0.875rem rgba(0, 0, 0, 0.05);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
@@ -389,8 +372,6 @@
   padding: 1.25rem;
   border-radius: 1.375rem;
   background: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(1.375rem) saturate(180%);
-  -webkit-backdrop-filter: blur(1.375rem) saturate(180%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 0.5rem 1.75rem rgba(0, 0, 0, 0.045), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.95);
   display: flex;
@@ -430,7 +411,6 @@
   padding: 0.375rem 0.75rem;
   border-radius: 62.4375rem;
   background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(0.75rem);
   border: 0.0625rem solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.03);
 }
@@ -445,7 +425,6 @@
 
 .sectionAlt {
   background: rgba(255, 255, 255, 0.36);
-  backdrop-filter: blur(0.625rem);
   border-top: 0.0625rem solid rgba(255, 255, 255, 0.7);
   border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.7);
 }
@@ -510,8 +489,6 @@
   padding: 1.75rem;
   border-radius: 1.625rem;
   background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(1.5rem) saturate(180%);
-  -webkit-backdrop-filter: blur(1.5rem) saturate(180%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.88);
   box-shadow: 0 0.625rem 2rem rgba(0, 0, 0, 0.045), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.95);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, background 0.3s ease;
@@ -645,8 +622,6 @@
   padding: 1.375rem;
   border-radius: 1.625rem;
   background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(1.5rem) saturate(180%);
-  -webkit-backdrop-filter: blur(1.5rem) saturate(180%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.88);
   box-shadow: 0 0.625rem 2rem rgba(0, 0, 0, 0.045), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.95);
 }
@@ -712,8 +687,6 @@
   padding: 1.375rem;
   border-radius: 1.625rem;
   background: rgba(255, 255, 255, 0.66);
-  backdrop-filter: blur(1.375rem) saturate(180%);
-  -webkit-backdrop-filter: blur(1.375rem) saturate(180%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 0.5rem 1.75rem rgba(0, 0, 0, 0.04);
 }
@@ -782,8 +755,6 @@
   padding: 1.625rem;
   border-radius: 1.625rem;
   background: rgba(255, 255, 255, 0.74);
-  backdrop-filter: blur(1.5rem) saturate(180%);
-  -webkit-backdrop-filter: blur(1.5rem) saturate(180%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.045), inset 0 0.0625rem 0 rgba(255, 255, 255, 0.95);
   display: flex;
@@ -880,8 +851,6 @@
   padding: 1.375rem;
   border-radius: 1.5rem;
   background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(1.375rem) saturate(180%);
-  -webkit-backdrop-filter: blur(1.375rem) saturate(180%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.88);
   box-shadow: 0 0.5rem 1.625rem rgba(0, 0, 0, 0.04);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
@@ -927,7 +896,6 @@
   padding: 1rem 1.125rem;
   border-radius: 1.25rem;
   background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(1.125rem);
   border: 0.0625rem solid rgba(255, 255, 255, 0.88);
   font-size: 0.88rem;
   color: #1d1d1f;
@@ -989,8 +957,6 @@
   padding: 1.625rem;
   border-radius: 1.625rem;
   background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(1.375rem) saturate(180%);
-  -webkit-backdrop-filter: blur(1.375rem) saturate(180%);
   border: 0.0625rem solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.045);
 }

@@ -12,14 +12,15 @@ interface EdgeStatItem {
 
 interface RepoItem {
   name: string;
-  html_url?: string;
-  stargazers_count?: number;
+  htmlUrl?: string;
+  stars?: number;
+  createdAt?: string;
 }
 
 interface PortfolioApiResponse {
   github?: {
     AnkanSaha?: {
-      profile?: { followers?: number };
+      followers?: number;
       totalStars?: number;
       repos?: RepoItem[];
     } | null;
@@ -93,13 +94,10 @@ function Nav({ active }: { active: string }) {
   const links = ["about", "projects", "work", "stack", "contact"];
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -108,7 +106,6 @@ function Nav({ active }: { active: string }) {
 
   return (
     <header className={`${styles.navWrap} ${scrolled ? styles.navScrolled : ""}`}>
-      <div className={styles.scrollProgress} style={{ width: `${progress}%` }} />
       <nav className={styles.nav} aria-label="Primary">
         <a href="#about" className={styles.navLogo} onClick={() => setMenuOpen(false)}>
           Ankan<span className={styles.navLogoDot}>.</span>
@@ -242,8 +239,9 @@ export default function Portfolio() {
   const [edgeStats, setEdgeStats] = useState<EdgeStatItem[]>(EDGE_FALLBACK);
   const [followers, setFollowers] = useState<number>(d.github.followers);
   const [totalStars, setTotalStars] = useState<number>(d.github.stars);
-  const [npmDownloads, setNpmDownloads] = useState<number>(20000);
+  const [npmDownloads, setNpmDownloads] = useState<number | null>(null);
   const [repoStars, setRepoStars] = useState<Record<string, number>>({});
+  const [repoDates, setRepoDates] = useState<Record<string, string>>({});
 
   useEffect(() => {
     const ids = ["about", "projects", "work", "stack", "contact"];
@@ -272,8 +270,8 @@ export default function Portfolio() {
         if (data.edgeStats) {
           setEdgeStats(parseEdgeStats(data.edgeStats));
         }
-        const userFollowers = data.github?.AnkanSaha?.profile?.followers;
-        if (typeof userFollowers === "number" && userFollowers > 0) {
+        const userFollowers = data.github?.AnkanSaha?.followers;
+        if (typeof userFollowers === "number" && userFollowers >= 0) {
           setFollowers(userFollowers);
         }
         const userStars = data.github?.AnkanSaha?.totalStars ?? 0;
@@ -281,22 +279,34 @@ export default function Portfolio() {
         if (userStars + orgStars > 0) {
           setTotalStars(userStars + orgStars);
         }
-        if (typeof data.npmDownloads?.axiodb === "number" && data.npmDownloads.axiodb > 0) {
+        if (typeof data.npmDownloads?.axiodb === "number" && data.npmDownloads.axiodb >= 0) {
           setNpmDownloads(data.npmDownloads.axiodb);
         }
         const starsMap: Record<string, number> = {};
+        const datesMap: Record<string, string> = {};
         const allRepos = [
           ...(data.github?.AnkanSaha?.repos ?? []),
           ...(data.github?.nexoral?.repos ?? []),
         ];
         for (const repo of allRepos) {
-          if (repo.name && typeof repo.stargazers_count === "number") {
-            starsMap[repo.name.toLowerCase()] = repo.stargazers_count;
+          if (repo.name) {
+            const key = repo.name.toLowerCase();
+            if (typeof repo.stars === "number") {
+              starsMap[key] = repo.stars;
+            }
+            if (repo.createdAt) {
+              const dt = new Date(repo.createdAt);
+              if (!Number.isNaN(dt.getTime())) {
+                datesMap[key] = dt.toLocaleDateString("en-US", {
+                  month: "short",
+                  year: "numeric",
+                });
+              }
+            }
           }
         }
-        if (Object.keys(starsMap).length > 0) {
-          setRepoStars(starsMap);
-        }
+        if (Object.keys(starsMap).length > 0) setRepoStars(starsMap);
+        if (Object.keys(datesMap).length > 0) setRepoDates(datesMap);
       })
       .catch(() => {
         // Keep fallback values gracefully
@@ -313,6 +323,14 @@ export default function Portfolio() {
     const slug = githubUrl.split("/").pop()?.toLowerCase();
     if (slug && repoStars[slug] !== undefined) return repoStars[slug];
     const byName = repoStars[name.toLowerCase()];
+    if (byName !== undefined) return byName;
+    return fallback;
+  };
+
+  const getLiveDate = (name: string, githubUrl: string, fallback: string) => {
+    const slug = githubUrl.split("/").pop()?.toLowerCase();
+    if (slug && repoDates[slug] !== undefined) return repoDates[slug];
+    const byName = repoDates[name.toLowerCase()];
     if (byName !== undefined) return byName;
     return fallback;
   };
@@ -374,7 +392,7 @@ export default function Portfolio() {
                 </div>
                 <div className={styles.hStat}>
                   <span className={styles.hStatNum}>
-                    <CountUp target={npmDownloads} />
+                    {npmDownloads !== null ? <CountUp target={npmDownloads} /> : "—"}
                   </span>
                   <span className={styles.hStatLabel}>AxioDB NPM Downloads (All-Time)</span>
                 </div>
@@ -435,7 +453,9 @@ export default function Portfolio() {
                             ★ {getLiveStars(p.name, p.github, p.stars)}
                           </span>
                         )}
-                        <span className={styles.projectPeriod}>{p.period}</span>
+                        <span className={styles.projectPeriod}>
+                          {getLiveDate(p.name, p.github, p.period)}
+                        </span>
                       </div>
                     </div>
                     <p className={styles.projectDesc}>{p.description}</p>
