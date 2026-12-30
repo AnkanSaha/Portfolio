@@ -199,8 +199,12 @@ function parseEdgeStats(raw: unknown): EdgeStatItem[] {
     const obj = raw as Record<string, unknown>;
     if (Array.isArray(obj.data)) return obj.data;
     if (Array.isArray(obj.stats)) return obj.stats;
+    const target =
+      obj.data && typeof obj.data === "object" && !Array.isArray(obj.data)
+        ? (obj.data as Record<string, unknown>)
+        : obj;
     const entries: EdgeStatItem[] = [];
-    for (const [key, val] of Object.entries(obj)) {
+    for (const [key, val] of Object.entries(target)) {
       if (typeof val === "number") {
         entries.push({ label: key, value: val, comment: key });
       } else if (val && typeof val === "object" && "value" in (val as Record<string, unknown>)) {
