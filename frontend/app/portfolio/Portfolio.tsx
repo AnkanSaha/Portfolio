@@ -369,9 +369,12 @@ export default function Portfolio() {
   };
 
   const withLiveNpm = (text: string) =>
-    npmDownloads !== null
-      ? text.replace(/20K\+\s*NPM downloads per year/gi, `${npmDownloads.toLocaleString()} all-time NPM downloads`)
-      : text;
+    text.replace(
+      /(?:20K\+|20,000\+)\s*NPM downloads per year/gi,
+      npmDownloads !== null
+        ? `${npmDownloads.toLocaleString()} all-time NPM downloads`
+        : "NPM downloads"
+    );
 
   return (
     <div className={styles.pageShell}>
@@ -497,16 +500,12 @@ export default function Portfolio() {
                       </div>
                     </div>
                     <p className={styles.projectDesc}>
-                      {npmDownloads !== null
-                        ? p.description.replace(/20K\+\s*NPM downloads per year/gi, `${npmDownloads.toLocaleString()} all-time NPM downloads`)
-                        : p.description}
+                      {withLiveNpm(p.description)}
                     </p>
                     <div className={styles.projectBullets}>
                       {p.bullets.map((b, j) => (
                         <p key={j} className={styles.pBullet}>
-                          {npmDownloads !== null
-                            ? b.replace(/20K\+\s*NPM downloads per year/gi, `${npmDownloads.toLocaleString()} all-time NPM downloads`)
-                            : b}
+                          {withLiveNpm(b)}
                         </p>
                       ))}
                     </div>
